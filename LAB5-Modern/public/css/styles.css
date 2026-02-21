@@ -1,0 +1,250 @@
+{
+
+        "name": "northstar-advisory-portal",
+        "version": "1.0.0",
+        "description": "Dynamic View Generation Using EJS Template Engine for NorthStar Advisory Services",
+        "main": "app.js",
+        "scripts": {
+            "start": "node app.js",
+                "dev": "nodemon app.js"
+        }
+
+        ,
+        "keywords": [ "express",
+        "ejs",
+        "layouts",
+        "template-engine",
+        "lab"
+
+        ],
+        "author": "Your Name",
+        "license": "MIT",
+        "dependencies": {
+            "express": "^4.19.2",
+                "ejs": "^3.1.10",
+                "express-ejs-layouts": "^2.5.1"
+        }
+
+        ,
+        "devDependencies": {
+            "nodemon": "^3.1.0"
+        }
+    }
+
+        :root {
+            --color-primary: #003b73;
+            --color-primary-light: #0059a6;
+            --color-accent: #f5b301;
+            --color-bg: #f5f7fb;
+            --color-text: #222;
+            --color-muted: #666;
+            --color-border: #d0d4e0;
+            --color-risk-conservative: #2e7d32;
+            --color-risk-moderate: #f9a825;
+            --color-risk-aggressive: #c62828;
+            --radius: 6px;
+        }
+    
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+    
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.5;
+        }
+    
+        .layout-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+    
+        /* Header */
+    
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--color-border);
+            margin-bottom: 1rem;
+        }
+    
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+    
+        .logo {
+            width: 56px;
+            height: 56px;
+            object-fit: contain;
+        }
+    
+        .header h1 {
+            font-size: 1.4rem;
+            color: var(--color-primary);
+        }
+    
+        .tagline {
+            font-size: 0.9rem;
+            color: var(--color-muted);
+        }
+    
+        /* Navigation */
+    
+        .nav {
+            margin: 1rem 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+    
+        .nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1rem;
+        }
+    
+        .nav a {
+            display: inline-block;
+            padding: 0.5rem 0.75rem;
+            text-decoration: none;
+            color: var(--color-primary);
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+    
+        .nav li.active a,
+        .nav a:hover {
+            background-color: var(--color-primary);
+            color: #fff;
+        }
+    
+        /* Main content */
+    
+        .main-content {
+            padding: 1rem 0;
+        }
+    
+        .page h2 {
+            margin-bottom: 0.75rem;
+        }
+    
+        .page p {
+            margin-bottom: 0.75rem;
+            color: var(--color-muted);
+        }
+    
+        /* Cards */
+    
+        .card {
+            background-color: #fff;
+            border-radius: var(--radius);
+            border: 1px solid var(--color-border);
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+    
+        /* Buttons */
+    
+        .btn {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background-color: var(--color-primary);
+            color: #fff;
+            text-decoration: none;
+            border-radius: var(--radius);
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+        }
+    
+        .btn:hover {
+            background-color: var(--color-primary-light);
+        }
+    
+        /* Table */
+    
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            background-color: #fff;
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+    
+        .table th,
+        .table td {
+            padding: 0.6rem 0.75rem;
+            border-bottom: 1px solid var(--color-border);
+            text-align: left;
+            font-size: 0.9rem;
+        }
+    
+        .table th {
+            background-color: #e8edf7;
+            font-weight: 600;
+        }
+    
+        .table tr:last-child td {
+            border-bottom: none;
+        }
+    
+        .table a {
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+    
+        .table a:hover {
+            text-decoration: underline;
+        }
+    
+        /* Risk badges */
+    
+        .badge {
+            display: inline-block;
+            padding: 0.15rem 0.5rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            color: #fff;
+        }
+    
+        .badge-risk-conservative {
+            background-color: var(--color-risk-conservative);
+        }
+    
+        .badge-risk-moderate {
+            background-color: var(--color-risk-moderate);
+        }
+    
+        .badge-risk-aggressive {
+            background-color: var(--color-risk-aggressive);
+        }
+    
+        /* Client details */
+    
+        .client-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            background-color: #fff;
+            border-radius: var(--radius);
+            border: 1px solid var(--color-border);
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+    
+        /* Footer */
+    
+        .footer {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--color-border);
+            font-size: 0.85rem;
+            color: var(--color-muted);
+            text-align: center;
+        }

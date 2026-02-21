@@ -1,0 +1,50 @@
+<section class="page page-clients">
+    <h2>Client List</h2>
+    <p>Browse all active clients and open detailed profiles for advisory and compliance review.</p>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Client Name</th>
+                <th>Type</th>
+                <th>Risk Category</th>
+                <th>Portfolio Value</th>
+                <th>Advisor</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if (clients && clients.length) { %>
+                <% clients.forEach(client=> { %>
+                    <tr>
+                        <td>
+                            <a href="/clients/<%= client.id %>">
+                                <%= client.name %>
+                            </a>
+                        </td>
+                        <td>
+                            <%= client.clientType %>
+                        </td>
+                        <td>
+                            <span class="badge badge-risk-<%= client.riskCategory.toLowerCase() %>">
+                                <%= client.riskCategory %>
+                            </span>
+                        </td>
+                        <td>$<%= client.portfolioValue.toLocaleString() %>
+                        </td>
+                        <td>
+                            <%= client.advisor %>
+                        </td>
+                        <td>
+                            <%= client.status %>
+                        </td>
+                    </tr>
+                    <% }) %>
+                        <% } else { %>
+                            <tr>
+                                <td colspan="6">No clients found.</td>
+                            </tr>
+                            <% } %>
+        </tbody>
+    </table>
+</section>
